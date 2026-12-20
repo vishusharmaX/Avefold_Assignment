@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAFAF9" id="theme-color-meta" />
+  <title>Vishwajeet Sharma | Software Engineer &amp; Full Stack Developer</title>
+  <meta
+    name="description"
+    content="Vishwajeet Sharma is a software engineer specializing in full-stack web development, React, Next.js, TypeScript, Node.js, Python, and Generative AI applications."
+  />
+  <meta name="author" content="Vishwajeet Sharma" />
+  <link rel="canonical" href="https://vishwajeetportfolio-tan.vercel.app/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Vishwajeet Sharma | Software Engineer &amp; Full Stack Developer" />
+  <meta
+    property="og:description"
+    content="Vishwajeet Sharma is a software engineer specializing in full-stack web development, React, Next.js, TypeScript, Node.js, Python, and Generative AI applications."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vishwajeetportfolio-tan.vercel.app/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Vishwajeet Sharma | Software Engineer &amp; Full Stack Developer" />
+  <meta
+    name="twitter:description"
+    content="Software engineer based in Indore, India working across full-stack development and Generative AI."
+  />
+
+  <!-- Initials Favicon (VS) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2318181B'/%3E%3Crect x='3' y='3' width='58' height='58' rx='8' fill='none' stroke='%234ADE80' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='26' font-weight='600' letter-spacing='-1' fill='%23F4F4F5'%3EVS%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts: Geist Sans & Geist Mono with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Set initial theme before first paint to prevent flicker -->
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+        ) {
+          theme = "dark";
+        }
+      } catch (e) {
+        if (
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+        ) {
+          theme = "dark";
+        }
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <style>
+    /* =====================================================================
+       Design Tokens
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      --bg: #fafaf9;
+      --surface: #f4f4f3;
+      --surface-hover: #ececea;
+      --text: #18181b;
+      --text-secondary: #52525b;
+      --text-tertiary: #686870;
+      --border: #e4e4e7;
+      --border-strong: #c8c8cf;
+      --accent: #166534;
+      --accent-subtle: rgba(22, 101, 52, 0.08);
+      --accent-border: rgba(22, 101, 52, 0.34);
+      --header-bg: rgba(250, 250, 249, 0.88);
+      --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+        Consolas, monospace;
+      --max-width: 880px;
+      --header-height: 60px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --duration: 180ms;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-hover: #1f1f23;
+      --text: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-tertiary: #8a8a93;
+      --border: #29292d;
+      --border-strong: #3e3e44;
+      --accent: #4ade80;
+      --accent-subtle: rgba(74, 222, 128, 0.09);
+      --accent-border: rgba(74, 222, 128, 0.38);
+      --header-bg: rgba(17, 17, 19, 0.88);
+    }
+
+    /* =====================================================================
+       Base & Reset
+       ===================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      line-height: 1.65;
+      transition:
+        background-color var(--duration) var(--ease),
+        color var(--duration) var(--ease);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--text);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 50;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       Sticky Navigation Header
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: var(--header-height);
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+      transition:
+        border-color var(--duration) var(--ease),
+        background-color var(--duration) var(--ease);
+    }
+
+    .topbar.scrolled {
+      border-bottom-color: var(--border);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      transition: color var(--duration) var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-toggle {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition:
+        color var(--duration) var(--ease),
+        border-color var(--duration) var(--ease),
+        background-color var(--duration) var(--ease);
+    }
+
+    .theme-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background-color: var(--surface);
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .theme-icon-sun {
+      display: none;
+    }
+
+    :root[data-theme="dark"] .theme-icon-sun {
+      display: block;
+    }
+
+    :root[data-theme="dark"] .theme-icon-moon {
+      display: none;
+    }
+
+    /* =====================================================================
+       Sections
+       ===================================================================== */
+    .section {
+      border-top: 1px solid var(--border);
+      padding: clamp(44px, 6vw, 68px) 0;
+      scroll-margin-top: var(--header-height);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(24px, 3.2vw, 30px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .section-hint {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-tertiary);
+    }
+
+    /* =====================================================================
+       Hero Section
+       ===================================================================== */
+    .hero {
+      border-top: 0;
+      padding: clamp(40px, 7vw, 76px) 0 clamp(44px, 6vw, 64px);
+    }
+
+    .hero-inner {
+      max-width: 680px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5.4vw, 52px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--text);
+    }
+
+    .hero-role {
+      margin: 12px 0 0;
+      font-size: clamp(18px, 2.5vw, 22px);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--text-secondary);
+    }
+
+    .hero-location {
+      margin: 12px 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    .hero-location svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .hero-bio {
+      margin: 24px 0 0;
+      max-width: 64ch;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: clamp(16px, 1.8vw, 17px);
+      line-height: 1.68;
+      color: var(--text-secondary);
+    }
+
+    .hero-bio p {
+      margin: 0;
+    }
+
+    .hero-bio strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition:
+        background-color var(--duration) var(--ease),
+        border-color var(--duration) var(--ease),
+        color var(--duration) var(--ease),
+        opacity var(--duration) var(--ease);
+    }
+
+    .btn:hover {
+      background-color: var(--surface);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background-color: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--text);
+      border-color: var(--text);
+      opacity: 0.88;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* =====================================================================
+       Interactive Technical Skills
+       ===================================================================== */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .skill-categories {
+      border-top: 1px solid var(--border);
+    }
+
+    .skill-category {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-summary {
+      list-style: none;
+      display: grid;
+      grid-template-columns: minmax(150px, 185px) minmax(0, 1fr) 16px;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      cursor: pointer;
+      transition: color var(--duration) var(--ease);
+    }
+
+    .skill-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .skill-summary:hover .skill-cat-name {
+      color: var(--accent);
+    }
+
+    .skill-cat-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      transition: color var(--duration) var(--ease);
+    }
+
+    .skill-cat-preview {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .skill-chevron {
+      width: 15px;
+      height: 15px;
+      color: var(--text-tertiary);
+      transition: transform var(--duration) var(--ease);
+    }
+
+    .skill-category[open] .skill-chevron {
+      transform: rotate(90deg);
+      color: var(--text);
+    }
+
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 0 16px 0;
+    }
+
+    .skill-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition:
+        color var(--duration) var(--ease),
+        border-color var(--duration) var(--ease),
+        background-color var(--duration) var(--ease);
+    }
+
+    .skill-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background-color: var(--surface-hover);
+    }
+
+    .skill-btn[aria-pressed="true"] {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background-color: var(--accent-subtle);
+      font-weight: 500;
+    }
+
+    .skill-inspector {
+      position: sticky;
+      top: calc(var(--header-height) + 28px);
+      border-left: 1px solid var(--border);
+      padding: 2px 0 4px 24px;
+    }
+
+    .inspector-kicker {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .inspector-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .inspector-group {
+      margin: 4px 0 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .inspector-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .inspector-related-label {
+      margin: 18px 0 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-tertiary);
+    }
+
+    .inspector-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .related-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition:
+        color var(--duration) var(--ease),
+        border-color var(--duration) var(--ease),
+        background-color var(--duration) var(--ease);
+    }
+
+    .related-tag:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background-color: var(--accent-subtle);
+    }
+
+    /* =====================================================================
+       Featured Projects
+       ===================================================================== */
+    .project-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: start;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-num {
+      padding-top: 5px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: clamp(18px, 2.4vw, 20px);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    .project-title a {
+      transition: color var(--duration) var(--ease);
+    }
+
+    .project-title a:hover {
+      color: var(--accent);
+    }
+
+    .project-desc {
+      margin: 8px 0 14px;
+      max-width: 60ch;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+    }
+
+    .project-stack span {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .project-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition:
+        color var(--duration) var(--ease),
+        border-color var(--duration) var(--ease),
+        background-color var(--duration) var(--ease);
+    }
+
+    .project-cta:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background-color: var(--surface);
+    }
+
+    .project-cta svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* =====================================================================
+       Experience & Education Timelines
+       ===================================================================== */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 24px;
+      align-items: baseline;
+    }
+
+    .timeline-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-active-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .timeline-body h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .timeline-meta {
+      margin: 4px 0 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .timeline-mono {
+      margin: 6px 0 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       Achievements
+       ===================================================================== */
+    .achievement-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .achievement-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      align-items: baseline;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15.5px;
+      color: var(--text-secondary);
+    }
+
+    .achievement-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .inline-link {
+      color: var(--text);
+      border-bottom: 1px solid var(--border-strong);
+      transition:
+        color var(--duration) var(--ease),
+        border-color var(--duration) var(--ease);
+    }
+
+    .inline-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* =====================================================================
+       Contact & Footer
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 36px;
+      align-items: end;
+    }
+
+    .contact-heading {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .contact-copy {
+      margin: 14px 0 0;
+      max-width: 54ch;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition:
+        color var(--duration) var(--ease),
+        border-color var(--duration) var(--ease);
+    }
+
+    .contact-link:hover {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .contact-link-mono {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--text-tertiary);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      transition: color var(--duration) var(--ease);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       Toast Notification
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 10px);
+      max-width: calc(100vw - 32px);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      transition:
+        opacity var(--duration) var(--ease),
+        transform var(--duration) var(--ease);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =====================================================================
+       Responsive Rules
+       ===================================================================== */
+    @media (max-width: 780px) {
+      .skills-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .skill-inspector {
+        position: static;
+        border-left: 0;
+        border-top: 1px solid var(--border);
+        padding: 20px 0 0;
+      }
+
+      .project {
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .project-cta {
+        grid-column: 2;
+        justify-self: start;
+        margin-top: 4px;
+      }
+
+      .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .contact-links {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 16px;
+      }
+
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-actions .btn {
+        flex: 1 1 calc(50% - 5px);
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-mail {
+        flex: 1 1 100%;
+      }
+
+      .skill-summary {
+        grid-template-columns: minmax(0, 1fr) 16px;
+      }
+
+      .skill-cat-preview {
+        display: none;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Vishwajeet Sharma home">
+        <span class="brand-mark" aria-hidden="true">VS</span>
+        <span>Vishwajeet Sharma</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+        >
+          <svg
+            class="theme-icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+          </svg>
+          <svg
+            class="theme-icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container" id="top">
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-name">
+        <div class="hero-inner">
+          <p class="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to opportunities
+          </p>
+
+          <h1 id="hero-name">Vishwajeet Sharma</h1>
+          <p class="hero-role">Software Engineer &amp; Full Stack Developer</p>
+          <p class="hero-location">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Indore, India
+          </p>
+
+          <div class="hero-bio">
+            <p>
+              I'm a software engineer currently working at
+              <strong>Tata Consultancy Services</strong>. I enjoy building
+              full-stack applications, solving challenging engineering problems,
+              and exploring practical applications of Generative AI.
+            </p>
+            <p>
+              I primarily work with
+              <strong>React, Next.js, TypeScript, Node.js, and Python</strong>,
+              with a focus on creating reliable software and intuitive user
+              experiences.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="copy-email"
+              data-email="sharmavishwajeet04@gmail.com"
+            >
+              <svg
+                id="copy-email-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="14" height="14" x="8" y="8" rx="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span id="copy-email-label">Copy Email</span>
+            </button>
+
+            <a
+              class="btn btn-mail"
+              href="mailto:sharmavishwajeet04@gmail.com"
+              id="hero-mail-link"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              Send Message
+            </a>
+
+            <a
+              class="btn"
+              href="https://github.com/vishusharmaX"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+              GitHub
+            </a>
+
+            <a
+              class="btn"
+              href="https://www.linkedin.com/in/vishux/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="section" id="skills" aria-labelledby="skills-heading">
+        <div class="section-head">
+          <div>
+            <p class="section-label">01 / Technical Skills</p>
+            <h2 id="skills-heading">Core Stack</h2>
+          </div>
+          <p class="section-hint">Select a skill to view description and related tools</p>
+        </div>
+
+        <div class="skills-layout">
+          <div class="skill-categories" id="skill-categories"></div>
+
+          <aside
+            class="skill-inspector"
+            id="skill-inspector"
+            aria-live="polite"
+            aria-label="Selected skill details"
+          >
+            <p class="inspector-kicker">Selected Skill</p>
+            <h3 class="inspector-name" id="inspector-name">TypeScript</h3>
+            <p class="inspector-group" id="inspector-group">
+              Frontend &amp; Application Development
+            </p>
+            <p class="inspector-desc" id="inspector-desc">
+              I use TypeScript to build reusable React components, define API
+              contracts, manage application state, and catch potential errors
+              during development.
+            </p>
+            <p class="inspector-related-label">Related Technologies</p>
+            <div class="inspector-tags" id="inspector-tags"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Featured Projects -->
+      <section class="section" id="projects" aria-labelledby="projects-heading">
+        <div class="section-head">
+          <div>
+            <p class="section-label">02 / Selected Work</p>
+            <h2 id="projects-heading">Featured Projects</h2>
+          </div>
+        </div>
+        <div class="project-list" id="project-list"></div>
+      </section>
+
+      <!-- Professional Experience -->
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <div class="section-head">
+          <div>
+            <p class="section-label">03 / Experience</p>
+            <h2 id="experience-heading">Professional Experience</h2>
+          </div>
+        </div>
+        <div class="timeline-list" id="experience-list"></div>
+      </section>
+
+      <!-- Education -->
+      <section class="section" id="education" aria-labelledby="education-heading">
+        <div class="section-head">
+          <div>
+            <p class="section-label">04 / Education</p>
+            <h2 id="education-heading">Education</h2>
+          </div>
+        </div>
+        <div class="timeline-list" id="education-list"></div>
+      </section>
+
+      <!-- Achievements -->
+      <section class="section" id="achievements" aria-labelledby="achievements-heading">
+        <div class="section-head">
+          <div>
+            <p class="section-label">05 / Achievements</p>
+            <h2 id="achievements-heading">Highlights</h2>
+          </div>
+        </div>
+        <ol class="achievement-list" id="achievement-list"></ol>
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact" aria-labelledby="contact-heading">
+        <div class="contact-grid">
+          <div>
+            <p class="section-label">06 / Contact</p>
+            <h2 class="contact-heading" id="contact-heading">Let's connect.</h2>
+            <p class="contact-copy">
+              I'm open to software engineering and full-stack development
+              opportunities. Feel free to reach out if you'd like to discuss an
+              opportunity, collaborate on a project, or simply talk about
+              technology.
+            </p>
+          </div>
+
+          <div class="contact-links">
+            <a
+              class="contact-link contact-link-mono"
+              href="mailto:sharmavishwajeet04@gmail.com"
+            >
+              sharmavishwajeet04@gmail.com
+            </a>
+            <a
+              class="contact-link"
+              href="https://www.linkedin.com/in/vishux/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a
+              class="contact-link"
+              href="https://github.com/vishusharmaX"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container site-footer">
+    <span>&copy; <span id="current-year"></span> Vishwajeet Sharma</span>
+    <nav class="footer-links" aria-label="Profile links">
+      <a href="https://github.com/vishusharmaX" target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/vishux/" target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </a>
+      <a href="https://leetcode.com/u/vishux_07/" target="_blank" rel="noopener noreferrer">
+        LeetCode
+      </a>
+      <a
+        href="https://www.geeksforgeeks.org/user/sharmavishwajeet04/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GeeksforGeeks
+      </a>
+    </nav>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    Email copied to clipboard
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         Centralized Portfolio Configuration
+         Update personal details, skills, projects, experience, and links here.
+         ===================================================================== */
+      var SITE_DATA = {
+        name: "Vishwajeet Sharma",
+        email: "sharmavishwajeet04@gmail.com",
+        location: "Indore, Madhya Pradesh, India",
+        links: {
+          github: "https://github.com/vishusharmaX",
+          linkedin: "https://www.linkedin.com/in/vishux/",
+          portfolio: "https://vishwajeetportfolio-tan.vercel.app/",
+          leetcode: "https://leetcode.com/u/vishux_07/",
+          geeksforgeeks: "https://www.geeksforgeeks.org/user/sharmavishwajeet04/"
+        },
+
+        defaultSkill: "TypeScript",
+
+        skillCategories: [
+          {
+            name: "Programming Languages",
+            items: ["C++", "JavaScript", "TypeScript", "Python", "SQL"]
+          },
+          {
+            name: "Frontend Development",
+            items: [
+              "React.js",
+              "Next.js",
+              "Redux Toolkit",
+              "Zustand",
+              "TanStack Query",
+              "HTML5",
+              "CSS3",
+              "Tailwind CSS",
+              "Material UI",
+              "shadcn/ui",
+              "Framer Motion"
+            ]
+          },
+          {
+            name: "Backend Development",
+            items: [
+              "Node.js",
+              "Express.js",
+              "FastAPI",
+              "REST APIs",
+              "Socket.IO",
+              "WebSockets"
+            ]
+          },
+          {
+            name: "Databases",
+            items: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "Supabase"]
+          },
+          {
+            name: "Cloud & DevOps",
+            items: [
+              "Google Cloud Platform",
+              "Docker",
+              "Git",
+              "GitHub",
+              "GitHub Actions",
+              "Vercel",
+              "Render"
+            ]
+          },
+          {
+            name: "Generative AI",
+            items: [
+              "Gemini API",
+              "Azure OpenAI",
+              "LangChain",
+              "LangGraph",
+              "RAG",
+              "Vector Databases"
+            ]
+          },
+          {
+            name: "Computer Science",
+            items: [
+              "Data Structures and Algorithms",
+              "Object-Oriented Programming",
+              "DBMS",
+              "Operating Systems",
+              "Computer Networks",
+              "System Design"
+            ]
+          }
+        ],
+
+        skillDetails: {
+          TypeScript: {
+            group: "Frontend & Application Development",
+            description:
+              "I use TypeScript to build reusable React components, define API contracts, manage application state, and catch potential errors during development.",
+            related: ["React.js", "Next.js", "Zustand", "TanStack Query"]
+          },
+          "JavaScript": {
+            group: "Programming Languages",
+            description:
+              "Core language I use for interactive browser interfaces, asynchronous workflows, and full-stack application logic across client and server.",
+            related: ["TypeScript", "React.js", "Node.js", "Express.js"]
+          },
+          "C++": {
+            group: "Programming Languages",
+            description:
+              "Primary language for problem solving, data structures, algorithms, and strengthening core computer science fundamentals.",
+            related: [
+              "Data Structures and Algorithms",
+              "Object-Oriented Programming",
+              "System Design"
+            ]
+          },
+          Python: {
+            group: "Backend & Generative AI",
+            description:
+              "I use Python to build API services, automate workflows, and develop practical Generative AI applications.",
+            related: ["FastAPI", "LangChain", "LangGraph", "RAG"]
+          },
+          SQL: {
+            group: "Databases & Data Modeling",
+            description:
+              "Used to query relational data, design structured schemas, and support persistence across full-stack applications.",
+            related: ["PostgreSQL", "MySQL", "Supabase", "DBMS"]
+          },
+          "React.js": {
+            group: "Frontend Development",
+            description:
+              "I build component-driven interfaces in React.js with clean state flow, reusable UI primitives, and responsive layouts.",
+            related: ["Next.js", "TypeScript", "Zustand", "TanStack Query"]
+          },
+          "Next.js": {
+            group: "Full-Stack Web Development",
+            description:
+              "Used to build and deploy full-stack React applications like DealDrop and Spott with modern routing and server integration.",
+            related: ["React.js", "TypeScript", "Supabase", "Vercel"]
+          },
+          "Zustand": {
+            group: "State Management",
+            description:
+              "Lightweight state management used in collaborative and interactive UIs, including CollabCode, to keep state updates straightforward.",
+            related: ["React.js", "TypeScript", "Redux Toolkit", "TanStack Query"]
+          },
+          "Tailwind CSS": {
+            group: "Frontend Styling",
+            description:
+              "Utility-first styling approach for building consistent, responsive layouts and accessible component systems cleanly.",
+            related: ["CSS3", "shadcn/ui", "React.js", "Next.js"]
+          },
+          "shadcn/ui": {
+            group: "UI Components",
+            description:
+              "Accessible, composable component primitives customized to match each application's visual structure, including Spott.",
+            related: ["Tailwind CSS", "React.js", "Next.js", "TypeScript"]
+          },
+          "Node.js": {
+            group: "Backend Development",
+            description:
+              "I use Node.js to build server-side logic, REST APIs, and real-time collaborative features using JavaScript and TypeScript.",
+            related: ["Express.js", "REST APIs", "Socket.IO", "WebSockets"]
+          },
+          "Socket.IO": {
+            group: "Real-Time Communication",
+            description:
+              "Used to synchronize live coding sessions, shared room presence, and instant chat communication in CollabCode.",
+            related: ["WebSockets", "Node.js", "React.js", "Zustand"]
+          },
+          FastAPI: {
+            group: "Backend Development",
+            description:
+              "Python web framework for developing typed REST APIs and connecting backend services with AI workflows.",
+            related: ["Python", "REST APIs", "PostgreSQL", "Docker"]
+          },
+          PostgreSQL: {
+            group: "Relational Databases",
+            description:
+              "Used to store structured relational data and power price-history tracking in full-stack applications such as DealDrop.",
+            related: ["Supabase", "SQL", "MySQL", "Redis"]
+          },
+          Supabase: {
+            group: "Database & Backend Platform",
+            description:
+              "Used alongside PostgreSQL in DealDrop for managed database storage and full-stack application integration.",
+            related: ["PostgreSQL", "Next.js", "TypeScript", "SQL"]
+          },
+          "Gemini API": {
+            group: "Generative AI",
+            description:
+              "Integrated into web applications like Spott to enable AI-assisted event creation and practical language-driven workflows.",
+            related: ["Azure OpenAI", "LangChain", "RAG", "Vector Databases"]
+          },
+          LangChain: {
+            group: "Generative AI",
+            description:
+              "Used to structure LLM orchestration, tool-calling flows, and retrieval-augmented generation pipelines.",
+            related: ["LangGraph", "RAG", "Gemini API", "Python"]
+          },
+          LangGraph: {
+            group: "Generative AI",
+            description:
+              "Used for building structured, multi-step AI workflows with explicit state transitions.",
+            related: ["LangChain", "RAG", "Python", "Azure OpenAI"]
+          },
+          RAG: {
+            group: "Generative AI",
+            description:
+              "Combining retrieval over external knowledge with language models to ground responses in relevant application context.",
+            related: ["Vector Databases", "LangChain", "Gemini API", "Azure OpenAI"]
+          },
+          "Google Cloud Platform": {
+            group: "Cloud & DevOps",
+            description:
+              "Cloud fundamentals backed by Google Cloud Digital Leader and Google Cloud Foundation certifications.",
+            related: ["Docker", "GitHub Actions", "Vercel", "Render"]
+          },
+          "Data Structures and Algorithms": {
+            group: "Computer Science",
+            description:
+              "Strengthened through solving 700+ problems across LeetCode and GeeksforGeeks with a focus on clear reasoning and complexity.",
+            related: ["C++", "Object-Oriented Programming", "System Design", "DBMS"]
+          }
+        },
+
+        projects: [
+          {
+            number: "01",
+            title: "CollabCode — Real-Time Collaborative Code Editor",
+            description:
+              "A collaborative coding platform that allows multiple users to write and edit code simultaneously, communicate through chat, and collaborate in shared coding rooms.",
+            stack: [
+              "React.js",
+              "Monaco Editor",
+              "Socket.IO",
+              "Yjs",
+              "Zustand",
+              "Tailwind CSS"
+            ],
+            url: "https://collab-code-livid.vercel.app/"
+          },
+          {
+            number: "02",
+            title: "DealDrop — AI-Powered Price Tracking Platform",
+            description:
+              "A price-tracking application that monitors product prices, visualizes historical price changes, and sends automated email notifications when prices drop.",
+            stack: [
+              "Next.js",
+              "React.js",
+              "TypeScript",
+              "Supabase",
+              "PostgreSQL",
+              "Firecrawl",
+              "Resend",
+              "Recharts",
+              "Vercel Cron"
+            ],
+            url: "https://dropdeal-blush.vercel.app/"
+          },
+          {
+            number: "03",
+            title: "Spott — AI-Powered Event Discovery Platform",
+            description:
+              "An event discovery and management platform featuring AI-assisted event creation, event exploration, RSVP management, and QR-based event passes.",
+            stack: [
+              "Next.js",
+              "Convex",
+              "Clerk",
+              "Gemini API",
+              "Tailwind CSS",
+              "shadcn/ui"
+            ],
+            url: "https://spott-pi.vercel.app/explore"
+          }
+        ],
+
+        experience: [
+          {
+            date: "January 2026 – Present",
+            active: true,
+            organization: "Tata Consultancy Services (TCS)",
+            role: "Assistant System Engineer",
+            location: "Indore, India"
+          }
+        ],
+
+        education: [
+          {
+            date: "2021 – 2025",
+            institution: "Vellore Institute of Technology, Bhopal",
+            degree: "Bachelor of Technology · Computer Science and Engineering",
+            grade: "CGPA: 8.86/10"
+          }
+        ],
+
+        achievements: [
+          {
+            number: "01",
+            segments: [
+              "Solved 700+ Data Structures and Algorithms problems across ",
+              { label: "LeetCode", url: "https://leetcode.com/u/vishux_07/" },
+              " and ",
+              {
+                label: "GeeksforGeeks",
+                url: "https://www.geeksforgeeks.org/user/sharmavishwajeet04/"
+              },
+              "."
+            ]
+          },
+          {
+            number: "02",
+            segments: ["Google Cloud Digital Leader certification."]
+          },
+          {
+            number: "03",
+            segments: ["Google Cloud Foundation certification."]
+          },
+          {
+            number: "04",
+            segments: [
+              "Independently developed and deployed multiple full-stack applications."
+            ]
+          }
+        ]
+      };
+
+      /* =====================================================================
+         1. Theme Management (localStorage + system fallback + aria sync)
+         ===================================================================== */
+      var THEME_KEY = "portfolio-theme";
+      var root = document.documentElement;
+      var themeToggle = document.getElementById("theme-toggle");
+      var themeMeta = document.getElementById("theme-color-meta");
+
+      function applyTheme(theme, persist) {
+        var next = theme === "dark" ? "dark" : "light";
+        var isDark = next === "dark";
+        root.setAttribute("data-theme", next);
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+        if (themeMeta) {
+          themeMeta.setAttribute("content", isDark ? "#111113" : "#FAFAF9");
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(THEME_KEY, next);
+          } catch (e) {
+            /* Ignore storage errors */
+          }
+        }
+      }
+
+      applyTheme(root.getAttribute("data-theme") || "light", false);
+
+      themeToggle.addEventListener("click", function () {
+        applyTheme(
+          root.getAttribute("data-theme") === "dark" ? "light" : "dark",
+          true
+        );
+      });
+
+      if (window.matchMedia) {
+        var schemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        var onSchemeChange = function (event) {
+          var saved = null;
+          try {
+            saved = localStorage.getItem(THEME_KEY);
+          } catch (e) {
+            saved = null;
+          }
+          if (!saved) {
+            applyTheme(event.matches ? "dark" : "light", false);
+          }
+        };
+        if (schemeQuery.addEventListener) {
+          schemeQuery.addEventListener("change", onSchemeChange);
+        } else if (schemeQuery.addListener) {
+          schemeQuery.addListener(onSchemeChange);
+        }
+      }
+
+      /* =====================================================================
+         2. Sticky Header Border on Scroll
+         ===================================================================== */
+      var topbar = document.getElementById("topbar");
+      function updateHeaderBorder() {
+        topbar.classList.toggle("scrolled", window.scrollY > 8);
+      }
+      updateHeaderBorder();
+      window.addEventListener("scroll", updateHeaderBorder, { passive: true });
+
+      /* =====================================================================
+         3. Interactive Technical Skills Accordion & Inspector
+         ===================================================================== */
+      var categoriesContainer = document.getElementById("skill-categories");
+      var inspectorName = document.getElementById("inspector-name");
+      var inspectorGroup = document.getElementById("inspector-group");
+      var inspectorDesc = document.getElementById("inspector-desc");
+      var inspectorTags = document.getElementById("inspector-tags");
+
+      var skillToCategory = {};
+      var skillButtons = {};
+      var categoryDetailsEls = {};
+
+      function createChevronSvg() {
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.9");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("class", "skill-chevron");
+        svg.setAttribute("aria-hidden", "true");
+        var polyline = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "polyline"
+        );
+        polyline.setAttribute("points", "9 18 15 12 9 6");
+        svg.appendChild(polyline);
+        return svg;
+      }
+
+      SITE_DATA.skillCategories.forEach(function (category, index) {
+        var details = document.createElement("details");
+        details.className = "skill-category";
+        if (index === 0) {
+          details.open = true;
+        }
+        categoryDetailsEls[category.name] = details;
+
+        var summary = document.createElement("summary");
+        summary.className = "skill-summary";
+
+        var catName = document.createElement("span");
+        catName.className = "skill-cat-name";
+        catName.textContent = category.name;
+
+        var catPreview = document.createElement("span");
+        catPreview.className = "skill-cat-preview";
+        catPreview.textContent = category.items.slice(0, 4).join(" · ");
+
+        summary.appendChild(catName);
+        summary.appendChild(catPreview);
+        summary.appendChild(createChevronSvg());
+
+        var itemsWrap = document.createElement("div");
+        itemsWrap.className = "skill-items";
+
+        category.items.forEach(function (skillName) {
+          skillToCategory[skillName] = category;
+
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "skill-btn";
+          btn.textContent = skillName;
+          btn.setAttribute("data-skill", skillName);
+          btn.setAttribute("aria-pressed", "false");
+
+          skillButtons[skillName] = btn;
+          itemsWrap.appendChild(btn);
+        });
+
+        details.appendChild(summary);
+        details.appendChild(itemsWrap);
+        categoriesContainer.appendChild(details);
+      });
+
+      function selectSkill(skillName, options) {
+        var category = skillToCategory[skillName];
+        if (!category) return;
+
+        Object.keys(skillButtons).forEach(function (name) {
+          skillButtons[name].setAttribute(
+            "aria-pressed",
+            String(name === skillName)
+          );
+        });
+
+        if (options && options.openCategory) {
+          var parentDetails = categoryDetailsEls[category.name];
+          if (parentDetails) {
+            parentDetails.open = true;
+          }
+        }
+
+        var detail = SITE_DATA.skillDetails[skillName] || {
+          group: category.name,
+          description:
+            "Part of my " +
+            category.name.toLowerCase() +
+            " toolkit for building, debugging, and shipping reliable software.",
+          related: category.items
+            .filter(function (item) {
+              return item !== skillName;
+            })
+            .slice(0, 4)
+        };
+
+        inspectorName.textContent = skillName;
+        inspectorGroup.textContent = detail.group;
+        inspectorDesc.textContent = detail.description;
+
+        inspectorTags.innerHTML = "";
+        detail.related.forEach(function (relatedName) {
+          var exists = Boolean(skillToCategory[relatedName]);
+          var el = document.createElement(exists ? "button" : "span");
+          el.className = "related-tag";
+          el.textContent = relatedName;
+          if (exists) {
+            el.type = "button";
+            el.addEventListener("click", function () {
+              selectSkill(relatedName, { openCategory: true });
+              if (skillButtons[relatedName]) {
+                skillButtons[relatedName].focus();
+              }
+            });
+          }
+          inspectorTags.appendChild(el);
+        });
+      }
+
+      categoriesContainer.addEventListener("click", function (event) {
+        var button = event.target.closest("button[data-skill]");
+        if (!button) return;
+        selectSkill(button.getAttribute("data-skill"), { openCategory: false });
+      });
+
+      selectSkill(SITE_DATA.defaultSkill, { openCategory: true });
+
+      /* =====================================================================
+         4. Render Featured Projects
+         ===================================================================== */
+      var projectList = document.getElementById("project-list");
+      SITE_DATA.projects.forEach(function (project) {
+        var article = document.createElement("article");
+        article.className = "project";
+
+        var num = document.createElement("div");
+        num.className = "project-num";
+        num.textContent = project.number;
+
+        var body = document.createElement("div");
+
+        var title = document.createElement("h3");
+        title.className = "project-title";
+        var titleLink = document.createElement("a");
+        titleLink.href = project.url;
+        titleLink.target = "_blank";
+        titleLink.rel = "noopener noreferrer";
+        titleLink.textContent = project.title;
+        title.appendChild(titleLink);
+
+        var desc = document.createElement("p");
+        desc.className = "project-desc";
+        desc.textContent = project.description;
+
+        var stack = document.createElement("div");
+        stack.className = "project-stack";
+        stack.setAttribute("aria-label", "Technologies used");
+        project.stack.forEach(function (tech) {
+          var span = document.createElement("span");
+          span.textContent = tech;
+          stack.appendChild(span);
+        });
+
+        body.appendChild(title);
+        body.appendChild(desc);
+        body.appendChild(stack);
+
+        var cta = document.createElement("a");
+        cta.className = "project-cta";
+        cta.href = project.url;
+        cta.target = "_blank";
+        cta.rel = "noopener noreferrer";
+        cta.setAttribute("aria-label", "Open " + project.title + " live demo");
+        cta.innerHTML =
+          'Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>';
+
+        article.appendChild(num);
+        article.appendChild(body);
+        article.appendChild(cta);
+        projectList.appendChild(article);
+      });
+
+      /* =====================================================================
+         5. Render Experience & Education Timelines
+         ===================================================================== */
+      var experienceList = document.getElementById("experience-list");
+      SITE_DATA.experience.forEach(function (entry) {
+        var row = document.createElement("div");
+        row.className = "timeline-row";
+
+        var date = document.createElement("div");
+        date.className = "timeline-date";
+        if (entry.active) {
+          var dot = document.createElement("span");
+          dot.className = "timeline-active-dot";
+          dot.setAttribute("aria-hidden", "true");
+          date.appendChild(dot);
+        }
+        date.appendChild(document.createTextNode(entry.date));
+
+        var body = document.createElement("div");
+        body.className = "timeline-body";
+
+        var heading = document.createElement("h3");
+        heading.textContent = entry.organization;
+
+        var meta = document.createElement("p");
+        meta.className = "timeline-meta";
+        meta.textContent = entry.role + " · " + entry.location;
+
+        body.appendChild(heading);
+        body.appendChild(meta);
+        row.appendChild(date);
+        row.appendChild(body);
+        experienceList.appendChild(row);
+      });
+
+      var educationList = document.getElementById("education-list");
+      SITE_DATA.education.forEach(function (entry) {
+        var row = document.createElement("div");
+        row.className = "timeline-row";
+
+        var date = document.createElement("div");
+        date.className = "timeline-date";
+        date.textContent = entry.date;
+
+        var body = document.createElement("div");
+        body.className = "timeline-body";
+
+        var heading = document.createElement("h3");
+        heading.textContent = entry.institution;
+
+        var degree = document.createElement("p");
+        degree.className = "timeline-meta";
+        degree.textContent = entry.degree;
+
+        var grade = document.createElement("p");
+        grade.className = "timeline-mono";
+        grade.textContent = entry.grade;
+
+        body.appendChild(heading);
+        body.appendChild(degree);
+        body.appendChild(grade);
+        row.appendChild(date);
+        row.appendChild(body);
+        educationList.appendChild(row);
+      });
+
+      /* =====================================================================
+         6. Render Achievements
+         ===================================================================== */
+      var achievementList = document.getElementById("achievement-list");
+      SITE_DATA.achievements.forEach(function (item) {
+        var li = document.createElement("li");
+        li.className = "achievement-item";
+
+        var num = document.createElement("span");
+        num.className = "achievement-num";
+        num.textContent = item.number;
+
+        var text = document.createElement("span");
+        item.segments.forEach(function (segment) {
+          if (typeof segment === "string") {
+            text.appendChild(document.createTextNode(segment));
+          } else {
+            var a = document.createElement("a");
+            a.className = "inline-link";
+            a.href = segment.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = segment.label;
+            text.appendChild(a);
+          }
+        });
+
+        li.appendChild(num);
+        li.appendChild(text);
+        achievementList.appendChild(li);
+      });
+
+      /* =====================================================================
+         7. Copy Email with Clipboard Fallback & Toast Feedback
+         ===================================================================== */
+      var copyBtn = document.getElementById("copy-email");
+      var copyIcon = document.getElementById("copy-email-icon");
+      var copyLabel = document.getElementById("copy-email-label");
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+      var btnTimer = null;
+
+      var COPY_ICON_SVG =
+        '<rect width="14" height="14" x="8" y="8" rx="2"></rect>' +
+        '<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>';
+      var CHECK_ICON_SVG = '<polyline points="20 6 9 17 4 12"></polyline>';
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("visible");
+        }, 2400);
+      }
+
+      function fallbackCopy(value) {
+        var textarea = document.createElement("textarea");
+        textarea.value = value;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      copyBtn.addEventListener("click", function () {
+        var email = SITE_DATA.email;
+
+        function onCopied() {
+          copyLabel.textContent = "Copied!";
+          if (copyIcon) copyIcon.innerHTML = CHECK_ICON_SVG;
+          showToast("Copied " + email);
+          clearTimeout(btnTimer);
+          btnTimer = setTimeout(function () {
+            copyLabel.textContent = "Copy Email";
+            if (copyIcon) copyIcon.innerHTML = COPY_ICON_SVG;
+          }, 2000);
+        }
+
+        function onFallbackError() {
+          showToast(email);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(email)
+            .then(onCopied)
+            .catch(function () {
+              if (fallbackCopy(email)) {
+                onCopied();
+              } else {
+                onFallbackError();
+              }
+            });
+        } else if (fallbackCopy(email)) {
+          onCopied();
+        } else {
+          onFallbackError();
+        }
+      });
+
+      /* =====================================================================
+         8. Dynamic Footer Year
+         ===================================================================== */
+      document.getElementById("current-year").textContent = String(
+        new Date().getFullYear()
+      );
+    })();
+  </script>
+</body>
+</html>
